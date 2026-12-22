@@ -1,0 +1,27 @@
+name: Construire CYBER GUARD AI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le projet
+        uses: actions/checkout@v4
+
+      - name: Construire le fichier APK
+        uses: ArtemSBulgakov/buildozer-action@v1
+        id: buildozer
+        with:
+          buildozer_version: stable
+
+      - name: Enregistrer le fichier APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cyber-Guard-AI-APK
+          path: ${{ steps.buildozer.outputs.filename }}
